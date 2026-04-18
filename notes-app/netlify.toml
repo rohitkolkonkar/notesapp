@@ -1,0 +1,14 @@
+# Use this file if this notes-app folder is the Git repository root.
+# If your repo root is the parent folder (notesapp), Netlify uses ../netlify.toml instead.
+
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

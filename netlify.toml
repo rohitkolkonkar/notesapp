@@ -1,0 +1,24 @@
+# Netlify builds the Create React App in /notes-app.
+# Required: set REACT_APP_API_BASE_URL in Netlify → Site configuration → Environment variables
+# to your hosted API URL (Express cannot run on Netlify static hosting).
+
+[build]
+  command = "cd notes-app && npm run build"
+  publish = "notes-app/build"
+
+[functions]
+  directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Single-page app: send all routes to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

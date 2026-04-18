@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+node_modules/
+notes-data.json
+notes-app/node_modules/
+notes-app/build/

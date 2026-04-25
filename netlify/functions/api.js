@@ -77,6 +77,7 @@ function migrateNote(note) {
     content,
     tags: normalizeTags(note.tags),
     folderId: note.folderId || null,
+    isPinned: Boolean(note.isPinned),
     createdAt: note.createdAt,
     updatedAt: note.updatedAt,
   };
@@ -146,6 +147,7 @@ router.post("/notes", async (req, res) => {
     content,
     tags,
     folderId,
+    isPinned: Boolean(req.body?.isPinned),
     createdAt: now,
     updatedAt: now,
   };
@@ -185,6 +187,11 @@ router.put("/notes/:id", async (req, res) => {
     } else {
       return res.status(400).json({ message: "Invalid folder." });
     }
+    updated = true;
+  }
+
+  if ("isPinned" in body) {
+    notes[noteIndex].isPinned = Boolean(body.isPinned);
     updated = true;
   }
 

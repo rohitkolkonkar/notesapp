@@ -140,6 +140,19 @@ function App() {
     }
   };
 
+  const togglePin = async (note) => {
+    try {
+      const newPinnedStatus = !note.isPinned;
+      await axios.put(`${API_BASE_URL}/notes/${note._id}`, {
+        isPinned: newPinnedStatus,
+      });
+      setStatus({ message: newPinnedStatus ? "Note pinned." : "Note unpinned.", type: "success" });
+      fetchData();
+    } catch (error) {
+      setStatus({ message: "Unable to pin note.", type: "error" });
+    }
+  };
+
   const toggleTask = async (noteId, taskIndex) => {
     const note = notes.find((n) => n._id === noteId);
     if (!note || !note.content) return;
@@ -329,6 +342,9 @@ function App() {
     }
 
     return list.sort((a, b) => {
+      if (a.isPinned !== b.isPinned) {
+        return a.isPinned ? -1 : 1;
+      }
       const timeA = new Date(a.createdAt || 0).getTime();
       const timeB = new Date(b.createdAt || 0).getTime();
       return sortBy === "oldest" ? timeA - timeB : timeB - timeA;
@@ -664,6 +680,9 @@ function App() {
                           </div>
                         </div>
                         <div className="item-actions">
+                          <button className="pin-button" type="button" onClick={() => togglePin(note)}>
+                            {note.isPinned ? "Unpin" : "Pin"}
+                          </button>
                           <button className="edit-button" type="button" onClick={() => startEdit(note)}>
                             Edit
                           </button>
